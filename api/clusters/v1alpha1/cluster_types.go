@@ -58,6 +58,15 @@ type ClusterStatus struct {
 	// Endpoints is a list of endpoints for the cluster.
 	// +optional
 	Endpoints Endpoints `json:"endpoints,omitempty"`
+
+	// EgressCIDRs is a list of CIDRs containing the egress IP ranges for the cluster.
+	// This field is optional and may not be populated, depending on cluster provider and infrastructure.
+	//
+	// The correct validation for a CIDR is too complex for CRD validation unless the list is limited to very few entries, therefore a simpler validation rule is used.
+	// +optional
+	// +kubebuilder:validation:MaxItems=100
+	// +kubebuilder:validation:items:Pattern=`^[0-9a-fA-F:.]+/[0-9]{1,3}$`
+	EgressCIDRs []string `json:"egressCIDRs,omitempty"`
 }
 
 type Endpoint struct {
