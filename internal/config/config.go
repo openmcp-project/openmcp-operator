@@ -32,7 +32,7 @@ type Config struct {
 	Scheduler *SchedulerConfig `json:"scheduler,omitempty"`
 
 	// AccessRequest is the configuration for the access request controller.
-	AccessRequest *AccessRequestConfig `json:"accessRequest,omitempty"`
+	AccessRequest *AccessRequestConfig `json:"accessRequest,omitempty" instantiate:"true"`
 
 	// ManagedControlPlane is the configuration for the MCP controller.
 	ManagedControlPlane *ManagedControlPlaneConfig `json:"managedControlPlane,omitempty" instantiate:"true"`
